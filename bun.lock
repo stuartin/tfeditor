@@ -16,6 +16,13 @@
       },
     },
   },
+  "trustedDependencies": [
+    "tree-sitter",
+    "@tree-sitter-grammars/tree-sitter-hcl",
+  ],
+  "patchedDependencies": {
+    "@tree-sitter-grammars/tree-sitter-hcl@1.2.0": "patches/@tree-sitter-grammars%2Ftree-sitter-hcl@1.2.0.patch",
+  },
   "packages": {
     "@tree-sitter-grammars/tree-sitter-hcl": ["@tree-sitter-grammars/tree-sitter-hcl@1.2.0", "", { "dependencies": { "node-addon-api": "^8.3.1", "node-gyp-build": "^4.8.4" }, "peerDependencies": { "tree-sitter": "^0.25.0" }, "optionalPeers": ["tree-sitter"], "hasInstallScript": true }, "sha512-2bVnOojkkdMLevp0G4v3ksbNoOQFc/Pt9GAdWX4i3aykVyI+CkktE1hsF/XAeUQFjwgGrVZnEyeCll5oD7Ibfg=="],
 
