@@ -167,7 +167,13 @@ export class TFEditor {
 
     update(query: string, content: string): TFEditor {
         const node = this.query(query);
-        if (node) { this.replaceNodeText(node, content); }
+        if (node) this.replaceNodeText(node, content);
+        return this;
+    }
+
+    delete(query: string): TFEditor {
+        const node = this.query(query);
+        if (node && node.parent) this.replaceNodeText(node.parent, "");
         return this;
     }
 }
@@ -175,9 +181,9 @@ export class TFEditor {
 // --- Example Usage: Query -> Edit -> Repeat ---
 console.log(example_tf)
 
-const editor = new TFEditor(example_tf);
-editor
+const editor = new TFEditor(example_tf)
     .update("local.list[0].name", "{ \n          key = \"value\" \n      }")
     .update("local.list[0].name.key", "NEW_VALUE")
+    .delete("local.list")
 
 console.log(editor.source)
