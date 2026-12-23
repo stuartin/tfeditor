@@ -15,12 +15,14 @@ describe("Parser", () => {
     describe("toCST()", () => {
         test("should parse example.tf correctly", () => {
             const cst = toCST(exampleSource);
-            expect(cst).toBeDefined();
+            console.log(cst.rootNode.namedChildren[0]?.namedChildren.length)
+            expect(cst.rootNode.text).toEqual(exampleSource);
         });
 
         test("should parse language.tf correctly", () => {
             const cst = toCST(languageSource);
-            expect(cst).toBeDefined();
+            console.log(cst.rootNode.namedChildren[0]?.namedChildren.length)
+            expect(cst.rootNode.text).toEqual(languageSource);
         });
     });
 
