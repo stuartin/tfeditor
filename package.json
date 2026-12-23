@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "typecheck": "bun check",
-    "dev": "bun run index.ts",
+    "dev": "bun run src/lib/editor.ts",
     "test": "bun test"
   },
   "devDependencies": {
