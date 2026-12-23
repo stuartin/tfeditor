@@ -1,0 +1,20 @@
+{
+  "name": "tf-edit",
+  "module": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "typecheck": "bun check",
+    "dev": "bun run index.ts",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@tree-sitter-grammars/tree-sitter-hcl": "^1.2.0",
+    "tree-sitter": "^0.25.1"
+  }
+}
