@@ -1,5 +1,11 @@
 # @tfeditor/core
 
+## 0.1.2
+
+### Patch Changes
+
+- 747c126: cleanup npm token and allow trusted publishing
+
 ## 0.1.1
 
 ### Patch Changes
