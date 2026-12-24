@@ -1,5 +1,12 @@
 # @tfeditor/cli
 
+## 0.1.2
+
+### Patch Changes
+
+- Updated dependencies [747c126]
+  - @tfeditor/core@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes
