@@ -1,22 +1,20 @@
 {
-  "name": "tf-edit",
-  "module": "src/index.ts",
+  "name": "tf-editor",
+  "private": true,
   "type": "module",
+  "packageManager": "bun@1.5.0",
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
-    "typecheck": "bun check",
-    "dev": "bun run src/examples/index.ts",
-    "test": "bun test",
-    "build": "bun build src/index.ts --outdir ./dist --library --dts"
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck"
   },
   "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^7"
-  },
-  "dependencies": {
-    "@tree-sitter-grammars/tree-sitter-hcl": "^1.2.0",
-    "tree-sitter": "^0.25.1"
+    "@types/bun": "latest",
+    "turbo": "latest"
   },
   "trustedDependencies": [
     "tree-sitter",
