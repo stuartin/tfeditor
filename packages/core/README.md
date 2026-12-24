@@ -1,17 +1,17 @@
-# @tf-editor/core
+# @tfeditor/core
 
 Edit Terraform files by address, keeping their formatting and comments.
 
 ## Install
 
 ```bash
-bun add @tf-editor/core
+bun add @tfeditor/core
 ```
 
 ## Usage
 
 ```ts
-import { TFEditor } from "@tf-editor/core";
+import { TFEditor } from "@tfeditor/core";
 
 const file = Bun.file("main.tf");
 const original = await file.text();
@@ -49,13 +49,13 @@ Addresses follow Terraform's references:
 
 Addresses select source, not resource instances, so they differ from Terraform here:
 
-| Address                                                | Selects                                                     |
-| ------------------------------------------------------ | ----------------------------------------------------------- |
-| `aws_instance.web.dynamic.ebs_block_device`            | `dynamic "ebs_block_device"`; `ebs_block_device` won't match |
-| `aws_instance.web.dynamic.ebs_block_device.for_each`   | what the dynamic block iterates                             |
-| `aws_instance.web.dynamic.ebs_block_device.content.x`  | `x` in the template for every generated block               |
-| `aws_instance.web.count`, `aws_instance.web.for_each`  | the `count` / `for_each` expression                         |
-| `aws_instance.web[1]`, `aws_instance.web["a"]`         | nothing: there's one `web` block, whatever its instances    |
+| Address                                               | Selects                                                      |
+| ----------------------------------------------------- | ------------------------------------------------------------ |
+| `aws_instance.web.dynamic.ebs_block_device`           | `dynamic "ebs_block_device"`; `ebs_block_device` won't match |
+| `aws_instance.web.dynamic.ebs_block_device.for_each`  | what the dynamic block iterates                              |
+| `aws_instance.web.dynamic.ebs_block_device.content.x` | `x` in the template for every generated block                |
+| `aws_instance.web.count`, `aws_instance.web.for_each` | the `count` / `for_each` expression                          |
+| `aws_instance.web[1]`, `aws_instance.web["a"]`        | nothing: there's one `web` block, whatever its instances     |
 
 ## Examples
 

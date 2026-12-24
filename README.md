@@ -1,12 +1,13 @@
-# tf-editor
+# tfeditor
 
 Bun monorepo, managed with [Turborepo](https://turborepo.com).
 
 ## Packages
 
-| Package                            | Description                                                     |
-| ---------------------------------- | --------------------------------------------------------------- |
-| [`@tf-editor/core`](packages/core) | Edit Terraform files by address, keeping formatting and comments |
+| Package                           | Description                                                      |
+| --------------------------------- | ---------------------------------------------------------------- |
+| [`@tfeditor/core`](packages/core) | Edit Terraform files by address, keeping formatting and comments |
+| [`@tfeditor/cli`](packages/cli)   | `tfeditor` command line, built with [Bunli](https://bunli.dev)   |
 
 ## Development
 
