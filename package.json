@@ -1,0 +1,26 @@
+{
+  "name": "tf-editor",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "turbo": "latest"
+  },
+  "trustedDependencies": [
+    "tree-sitter",
+    "@tree-sitter-grammars/tree-sitter-hcl"
+  ],
+  "patchedDependencies": {
+    "@tree-sitter-grammars/tree-sitter-hcl@1.2.0": "patches/@tree-sitter-grammars%2Ftree-sitter-hcl@1.2.0.patch"
+  }
+}

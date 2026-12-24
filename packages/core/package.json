@@ -1,0 +1,25 @@
+{
+  "name": "@tf-editor/core",
+  "version": "0.0.0",
+  "module": "src/index.ts",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "bun check",
+    "dev": "bun run src/examples/index.ts",
+    "test": "bun test",
+    "build": "bun build src/index.ts --outdir ./dist --library --dts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@tree-sitter-grammars/tree-sitter-hcl": "^1.2.0",
+    "tree-sitter": "^0.25.1"
+  }
+}
