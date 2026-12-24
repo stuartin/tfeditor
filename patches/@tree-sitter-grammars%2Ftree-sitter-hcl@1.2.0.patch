@@ -1,4 +1,0 @@
-diff --git a/prebuilds/win32-x64/@tree-sitter-grammars+tree-sitter-hcl.node b/prebuilds/win32-x64/tree-sitter-hcl.node
-similarity index 100%
-rename from prebuilds/win32-x64/@tree-sitter-grammars+tree-sitter-hcl.node
-rename to prebuilds/win32-x64/tree-sitter-hcl.node
