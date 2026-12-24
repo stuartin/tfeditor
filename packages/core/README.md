@@ -1,17 +1,17 @@
-# @tf-editor/core
+# @tfeditor/core
 
 Edit Terraform files by address, keeping their formatting and comments.
 
 ## Install
 
 ```bash
-bun add @tf-editor/core
+bun add @tfeditor/core
 ```
 
 ## Usage
 
 ```ts
-import { TFEditor } from "@tf-editor/core";
+import { TFEditor } from "@tfeditor/core";
 
 const file = Bun.file("main.tf");
 const original = await file.text();

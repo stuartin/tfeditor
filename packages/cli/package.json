@@ -1,9 +1,9 @@
 {
-  "name": "@tf-editor/cli",
+  "name": "@tfeditor/cli",
   "version": "0.0.0",
   "type": "module",
   "bin": {
-    "tf-editor": "./src/index.ts"
+    "tfeditor": "./src/index.ts"
   },
   "scripts": {
     "dev": "bunli dev",
@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@bunli/core": "^0.9.1",
-    "@tf-editor/core": "workspace:*",
+    "@tfeditor/core": "workspace:*",
     "zod": "^4.6.7"
   },
   "devDependencies": {
