@@ -1,0 +1,72 @@
+name: Release core
+
+# Triggered by an @tfeditor/core@X.Y.Z tag (pushed by version.yml). Builds the
+# package and publishes it to npm. Can be re-run by hand; skips the publish if
+# the version is already on npm.
+on:
+  push:
+    tags: ["@tfeditor/core@*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, e.g. 0.1.0 (tag @tfeditor/core@<version> must exist)"
+        required: true
+        type: string
+
+env:
+  TAG: ${{ inputs.version && format('@tfeditor/core@{0}', inputs.version) || github.ref_name }}
+
+concurrency: release-${{ inputs.version && format('@tfeditor/core@{0}', inputs.version) || github.ref_name }}
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing + provenance
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Check tag matches package version
+        id: version
+        run: |
+          version="${TAG##*@}"
+          actual="$(jq -r .version packages/core/package.json)"
+          if [ "$version" != "$actual" ]; then
+            echo "::error::$TAG does not match packages/core/package.json version $actual"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      # Trusted publishing needs npm >= 11.5
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run test
+
+      - run: bun run build:core
+
+      - name: Publish to npm
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          NPM_CONFIG_PROVENANCE: true
+          # Needed for the first publish. Once a trusted publisher is configured
+          # on npmjs.com for this repo + release-core.yml, this line can be removed.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if npm view "@tfeditor/core@$VERSION" version > /dev/null 2>&1; then
+            echo "@tfeditor/core@$VERSION is already on npm; skipping."
+            exit 0
+          fi
+          # bun build --library writes a publishable package.json into dist/
+          npm publish ./packages/core/dist --access public

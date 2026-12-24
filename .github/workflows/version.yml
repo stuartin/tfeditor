@@ -1,0 +1,48 @@
+name: Version
+
+# On main:
+# - While changesets are pending, opens/updates the "version packages" PR.
+# - Once that PR is merged, runs `changeset git-tag` (e.g. @tfeditor/core@0.1.0,
+#   @tfeditor/cli@0.1.0). The action pushes the tags and creates a GitHub
+#   release for each, with notes from the package's CHANGELOG.md. The tags
+#   trigger release-core.yml / release-cli.yml.
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: write # push the version branch and tags, create releases
+  pull-requests: write # open the "version packages" PR
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - run: bun install --frozen-lockfile
+
+      - name: Version PR or tag releases
+        uses: changesets/action@v2
+        with:
+          version-script: bun run version-packages
+          publish-script: bun changeset git-tag
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
+          # Tags created with the default GITHUB_TOKEN don't trigger other
+          # workflows, so use RELEASE_TOKEN (a PAT or GitHub App token with
+          # contents + pull-requests write). Without it, tags and releases are
+          # still created, but the release workflows must be run by hand.
+          github-token: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+        env:
+          # `changeset git-tag` creates annotated tags, which need an identity.
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898283+github-actions[bot]@users.noreply.github.com
