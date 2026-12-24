@@ -7,6 +7,7 @@ Bun monorepo, managed with [Turborepo](https://turborepo.com).
 | Package                            | Description                                                     |
 | ---------------------------------- | --------------------------------------------------------------- |
 | [`@tf-editor/core`](packages/core) | Edit Terraform files by address, keeping formatting and comments |
+| [`@tf-editor/cli`](packages/cli)   | `tf-editor` command line, built with [Bunli](https://bunli.dev)  |
 
 ## Development
 
