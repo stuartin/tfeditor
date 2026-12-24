@@ -24,8 +24,5 @@
   "trustedDependencies": [
     "tree-sitter",
     "@tree-sitter-grammars/tree-sitter-hcl"
-  ],
-  "patchedDependencies": {
-    "@tree-sitter-grammars/tree-sitter-hcl@1.2.0": "patches/@tree-sitter-grammars%2Ftree-sitter-hcl@1.2.0.patch"
-  }
+  ]
 }
