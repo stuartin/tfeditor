@@ -60,9 +60,6 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
           NPM_CONFIG_PROVENANCE: true
-          # Needed for the first publish. Once a trusted publisher is configured
-          # on npmjs.com for this repo + release-core.yml, this line can be removed.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           if npm view "@tfeditor/core@$VERSION" version > /dev/null 2>&1; then
             echo "@tfeditor/core@$VERSION is already on npm; skipping."
