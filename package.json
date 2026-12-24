@@ -10,9 +10,14 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "test": "turbo run test",
-    "typecheck": "turbo run typecheck"
+    "typecheck": "turbo run typecheck",
+    "changeset": "changeset",
+    "version-packages": "changeset version && bun install --lockfile-only",
+    "build:core": "turbo run build --filter=@tfeditor/core",
+    "build:cli": "bun run --cwd packages/cli build"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.2.0",
     "@types/bun": "latest",
     "turbo": "latest"
   },

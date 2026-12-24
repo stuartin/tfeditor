@@ -3,8 +3,17 @@
   "version": "0.0.0",
   "module": "src/index.ts",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stuartin/tfeditor.git",
+    "directory": "packages/core"
+  },
   "exports": {
     ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "access": "public",
+    "directory": "dist"
   },
   "scripts": {
     "typecheck": "bun check",
