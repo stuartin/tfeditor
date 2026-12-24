@@ -12,7 +12,7 @@
     },
     "packages/cli": {
       "name": "@tfeditor/cli",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "bin": {
         "tfeditor": "./src/index.ts",
       },
@@ -29,7 +29,7 @@
     },
     "packages/core": {
       "name": "@tfeditor/core",
-      "version": "0.0.0",
+      "version": "0.1.0",
       "dependencies": {
         "@tree-sitter-grammars/tree-sitter-hcl": "^1.2.0",
         "tree-sitter": "^0.25.1",
