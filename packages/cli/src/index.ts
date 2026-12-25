@@ -16,7 +16,7 @@ const program = new Command("tfeditor")
   })
   // print help when subcommand doesnt include any args/options
   .hook("preSubcommand", (thisCommand, subCommand) => {
-    if (thisCommand.args.length === 1) subCommand.help();
+    if (thisCommand.args.length === 1) subCommand.help({ error: true });
   })
   .addCommand(update);
 

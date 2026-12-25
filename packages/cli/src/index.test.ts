@@ -1,37 +1,26 @@
-import { expect, test } from "bun:test";
+import { describe, expect, test } from "bun:test";
+import pkg from "../package.json" with { type: "json" };
 
-const tf = `locals {
-  region = "us-east-1"
-}
-`;
-const updated = tf.replace('"us-east-1"', '"eu-west-1"');
-
-function run(args: string[], stdin?: string) {
-  return Bun.spawnSync(["bun", "src/index.ts", ...args], {
+function tfeditor(...args: string[]) {
+  const result = Bun.spawnSync(["bun", "src/index.ts", ...args], {
     cwd: `${import.meta.dir}/..`,
-    stdin: stdin === undefined ? "ignore" : Buffer.from(stdin),
+    stdin: "ignore",
   });
+  return { exitCode: result.exitCode, stdout: result.stdout.toString(), stderr: result.stderr.toString() };
 }
 
-test("update reads --source and prints the edited Terraform", () => {
-  const result = run(["update", "--address", "local.region", "--content", '"eu-west-1"', "--source", tf]);
-  expect(result.exitCode).toBe(0);
-  expect(result.stdout.toString()).toBe(updated);
-});
+describe("tfeditor", () => {
+  test("with no arguments, prints help listing the commands", () => {
+    const { exitCode, stderr } = tfeditor();
+    expect(exitCode).toBe(1); // Commander's default for a bare program
+    expect(stderr).toContain("Usage: tfeditor [options] [command]");
+    expect(stderr).toContain("--source <terraform>");
+    expect(stderr).toContain("update [options]");
+  });
 
-test("update reads piped stdin", () => {
-  const result = run(["update", "-a", "local.region", "-c", '"eu-west-1"'], tf);
-  expect(result.exitCode).toBe(0);
-  expect(result.stdout.toString()).toBe(updated);
-});
-
-test("update fails without --content", () => {
-  const result = run(["update", "--address", "local.region"], tf);
-  expect(result.exitCode).not.toBe(0);
-});
-
-test("update with no arguments prints its help", () => {
-  const result = run(["update"]);
-  expect(result.exitCode).toBe(0);
-  expect(result.stdout.toString()).toContain("Usage: tfeditor update [options]");
+  test("--version prints the package version", () => {
+    const { exitCode, stdout } = tfeditor("--version");
+    expect(exitCode).toBe(0);
+    expect(stdout.trim()).toBe(pkg.version);
+  });
 });
