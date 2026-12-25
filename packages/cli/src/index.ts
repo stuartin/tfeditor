@@ -6,7 +6,7 @@ import { remove } from "./commands/delete";
 import { update } from "./commands/update";
 
 const program = new Command("tfeditor")
-  .description("Edit Terraform files by address")
+  .description("A terraform source code editor")
   .version(pkg.version)
   .addOption(
     new Option("-s, --source <terraform>", "Source terraform code to edit, as a string").default("", "stdin"),

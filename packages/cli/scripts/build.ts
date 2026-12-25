@@ -20,7 +20,7 @@ const targets = requested.length ? (requested as Platform[]) : platforms;
 const windows = {
     icon: `${import.meta.dir}/../assets/tfeditor.ico`,
     title: "tfeditor",
-    description: "Edit Terraform files by address",
+    description: "A terraform source code editor",
     version: pkg.version,
 };
 
