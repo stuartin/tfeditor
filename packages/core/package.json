@@ -1,6 +1,6 @@
 {
   "name": "@tfeditor/core",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "module": "src/index.ts",
   "description": "A terraform source code editor: update, append and delete by address",
   "license": "MIT",
