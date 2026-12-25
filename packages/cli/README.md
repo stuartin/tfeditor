@@ -54,7 +54,7 @@ cat main.tf | tfeditor update --address local.region --content '"eu-west-1"'
 tfeditor update --source "$(cat main.tf)" --address local.region --content '"eu-west-1"'
 ```
 
-On Windows, `npx` cuts a multi-line `--source` value off at its first line; pipe the file instead.
+On Windows, `npx` cuts any multi-line argument (`--source` or `--content`) off at its first line. Pipe the file instead of using `--source`, and put multi-line content in a file with `--content-file`.
 
 An address that isn't found leaves the terraform unchanged, and the command still exits 0.
 
@@ -66,7 +66,7 @@ An address that isn't found leaves the terraform unchanged, and the command stil
 | `append` | Adds to the end of the list, object or block at an address, or the file (`--address ""`) |
 | `delete` | Removes the attribute, element or block at an address                                    |
 
-Content goes in as written: strings need their own quotes (`'"value"'`), and indentation is up to you. Addresses follow terraform's references; see [`@tfeditor/core`](https://github.com/stuartin/tfeditor/tree/main/packages/core#addresses) for the syntax.
+Content goes in as written: strings need their own quotes (`'"value"'`), and indentation is up to you. For multi-line content, put it in a file and pass `--content-file block.tf` instead of `--content`. Addresses follow terraform's references; see [`@tfeditor/core`](https://github.com/stuartin/tfeditor/tree/main/packages/core#addresses) for the syntax.
 
 The examples below edit this `main.tf`:
 

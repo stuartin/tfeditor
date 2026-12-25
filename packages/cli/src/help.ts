@@ -2,7 +2,7 @@
 export const notes = {
   address:
     "Addresses follow terraform references, e.g. local.region or aws_instance.web.ami:\n  https://github.com/stuartin/tfeditor/tree/main/packages/core#addresses",
-  content: `Content goes in as written: strings need their own quotes ('"eu-west-1"'), and\nindentation is up to you.`,
+  content: `Content goes in as written: strings need their own quotes ('"eu-west-1"'), and\nindentation is up to you. Use --content-file for multi-line content.`,
   notFound: "An address that isn't found leaves the terraform unchanged.",
 };
 
