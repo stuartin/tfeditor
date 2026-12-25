@@ -8,7 +8,6 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@tfeditor/core"><img alt="npm" src="https://img.shields.io/npm/v/@tfeditor/core?label=%40tfeditor%2Fcore"></a>
-  <a href="https://www.npmjs.com/package/@tfeditor/core"><img alt="npm downloads" src="https://img.shields.io/npm/dm/@tfeditor/core"></a>
 </p>
 
 Edits Terraform files by address, keeping their formatting and comments.
