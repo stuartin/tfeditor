@@ -67,6 +67,8 @@ Addresses select source, not resource instances, so they differ from terraform h
 | `aws_instance.web.dynamic.ebs_block_device.content.x` | `x` in the template for every generated block                |
 | `aws_instance.web.count`, `aws_instance.web.for_each` | the `count` / `for_each` expression                          |
 | `aws_instance.web[1]`, `aws_instance.web["a"]`        | nothing: there's one `web` block, whatever its instances     |
+| `local.list[-1]`                                      | the last list element; terraform has no negative indexes     |
+| `aws_instance.web.ebs_block_device[-1]`               | the last of several blocks with the same type                |
 
 ## Examples
 

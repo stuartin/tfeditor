@@ -21,7 +21,8 @@ import {
 /**
  * One step of a parsed address: `local.list[0]["my-key"]` is name `local`, name `list`, index 0, name `my-key`.
  *   name  - from `foo` or `["foo"]`; matched against a target's `keys`
- *   index - from `[0]`; picks the nth list element, or the nth of repeated blocks with the same keys
+ *   index - from `[0]`; picks the nth list element, or the nth of repeated blocks with the same keys;
+ *           negative counts from the end, so `[-1]` is the last
  */
 type Segment =
   { kind: "name"; name: string } | { kind: "index"; index: number };
@@ -119,9 +120,9 @@ export class TFDocument {
    * Malformed addresses aren't rejected: `list[abc]` reads as `list.abc`.
    */
   #parseAddress(address: string): Segment[] {
-    // Each segment is one of:  name  |  ["key"]  |  [0]
+    // Each segment is one of:  name  |  ["key"]  |  [0]  |  [-1]
     const parts = address.matchAll(
-      /(?<name>[^.[\]]+)|\["(?<key>[^"]*)"\]|\[(?<index>\d+)\]/g,
+      /(?<name>[^.[\]]+)|\["(?<key>[^"]*)"\]|\[(?<index>-?\d+)\]/g,
     );
 
     return [...parts].map(({ groups }): Segment => {
@@ -158,7 +159,9 @@ export class TFDocument {
     const targets = this.#childTargets(node);
 
     if (segment.kind === "index") {
-      const target = targets.filter((t) => t.kind === "element")[segment.index];
+      const target = targets
+        .filter((t) => t.kind === "element")
+        .at(segment.index);
       return target ? [{ target, rest }] : [];
     }
 
@@ -207,7 +210,7 @@ export class TFDocument {
     const [next, ...afterIndex] = first.rest;
 
     if (next?.kind === "index") {
-      const match = group[next.index];
+      const match = group.at(next.index);
       return match ? [{ target: match.target, rest: afterIndex }] : [];
     }
 
