@@ -13,8 +13,9 @@
     "typecheck": "turbo run typecheck",
     "changeset": "changeset",
     "version-packages": "changeset version && bun install --lockfile-only",
-    "build:core": "turbo run build --filter=@tfeditor/core",
-    "build:cli": "bun run --cwd packages/cli build"
+    "build:core": "bun run --cwd packages/core build",
+    "build:cli": "bun run --cwd packages/cli build",
+    "build:cli:npm": "bun run --cwd packages/cli build:npm"
   },
   "devDependencies": {
     "@changesets/cli": "^3.2.0",

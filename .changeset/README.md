@@ -9,8 +9,8 @@ Release flow:
 1. Changesets on `main` → `version.yml` opens a "version packages" PR.
 2. Merging that PR → `version.yml` tags each package (`changeset git-tag`) and creates a GitHub release per tag.
 3. `@tfeditor/core@*` tag → `release-core.yml` builds core and publishes it to npm.
-4. `@tfeditor/cli@*` tag → `release-cli.yml` builds the binaries and uploads them to the GitHub release.
+4. `@tfeditor/cli@*` tag → `release-cli.yml` publishes the JS bundle to npm, and builds the binaries and uploads them to the GitHub release.
 
-Package scripts only build (`build:core`, `build:cli <target>`); publishing lives in the workflows.
+Package scripts only build (`build:core`, `build:cli <target>`, `build:cli:npm`); publishing lives in the workflows.
 
 Docs: https://changesets.dev
