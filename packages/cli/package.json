@@ -1,14 +1,26 @@
 {
   "name": "@tfeditor/cli",
   "version": "0.1.2",
-  "private": true,
+  "description": "A terraform source code editor",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stuartin/tfeditor.git",
+    "directory": "packages/cli"
+  },
   "bin": {
-    "tfeditor": "./src/index.ts"
+    "tfeditor": "./dist/index.js"
+  },
+  "files": [
+    "dist/index.js"
+  ],
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "dev": "bun run src/index.ts",
     "build": "bun run ./scripts/build.ts",
+    "build:npm": "bun build src/index.ts --target node --packages external --outfile dist/index.js",
     "icon": "bun run ./scripts/icon.ts",
     "test": "bun test",
     "typecheck": "bun check"

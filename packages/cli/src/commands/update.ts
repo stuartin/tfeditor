@@ -15,5 +15,5 @@ export const update = new Command("update")
   .addOption(contentOption)
   .action(async (_options: unknown, command: Command) => {
     const { source, address, content } = command.optsWithGlobals<GlobalOptions & AddressOptions & ContentOptions>();
-    await Bun.write(Bun.stdout, new TFEditor(source).update(address, content).source);
+    process.stdout.write(new TFEditor(source).update(address, content).source);
   });

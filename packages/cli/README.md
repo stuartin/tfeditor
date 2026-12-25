@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../../.static/icon.svg" alt="tfeditor" width="96" height="96">
+  <img src="https://raw.githubusercontent.com/stuartin/tfeditor/main/.static/icon.svg" alt="tfeditor" width="96" height="96">
 </p>
 
 <h1 align="center">@tfeditor/cli</h1>
@@ -8,15 +8,31 @@
 
 <p align="center">
 
-[![release](https://img.shields.io/github/v/release/stuartin/tfeditor?filter=%40tfeditor%2Fcli%40*&label=%40tfeditor%2Fcli)](https://github.com/stuartin/tfeditor/releases)
+[![npm](https://img.shields.io/npm/v/@tfeditor/cli?label=%40tfeditor%2Fcli)](https://www.npmjs.com/package/@tfeditor/cli) [![release](https://img.shields.io/github/v/release/stuartin/tfeditor?filter=%40tfeditor%2Fcli%40*&label=binaries)](https://github.com/stuartin/tfeditor/releases)
 
 </p>
 
-The `tfeditor` command line for [`@tfeditor/core`](../core): edit Terraform by address, keeping its formatting and comments.
+The `tfeditor` command line for [`@tfeditor/core`](https://github.com/stuartin/tfeditor/tree/main/packages/core): edit Terraform by address, keeping its formatting and comments.
 
 ## Install
 
-Download the binary for your platform from the [latest `@tfeditor/cli` release](https://github.com/stuartin/tfeditor/releases) and put it on your `PATH`:
+Run it with npm or Bun, no install needed:
+
+```bash
+npx @tfeditor/cli --help
+bun x @tfeditor/cli --help
+```
+
+Or install it globally to get the `tfeditor` command:
+
+```bash
+npm install -g @tfeditor/cli
+bun add -g @tfeditor/cli
+```
+
+### Standalone binary
+
+To run without Node or Bun, download the binary for your platform from the [latest `@tfeditor/cli` release](https://github.com/stuartin/tfeditor/releases) and put it on your `PATH`:
 
 | Platform            | File                       |
 | ------------------- | -------------------------- |
@@ -39,6 +55,8 @@ cat main.tf | tfeditor update --address local.region --content '"eu-west-1"'
 tfeditor update --source "$(cat main.tf)" --address local.region --content '"eu-west-1"'
 ```
 
+On Windows, `npx` cuts a multi-line `--source` value off at its first line; pipe the file instead.
+
 ### Commands
 
 ```bash
@@ -52,6 +70,6 @@ cat main.tf | tfeditor append --address local --content '  env = "prod"'
 cat main.tf | tfeditor delete --address aws_instance.web
 ```
 
-Content goes in as written: strings need their own quotes (`'"value"'`), and indentation is up to you. See [`@tfeditor/core`](../core#addresses) for the address syntax.
+Content goes in as written: strings need their own quotes (`'"value"'`), and indentation is up to you. See [`@tfeditor/core`](https://github.com/stuartin/tfeditor/tree/main/packages/core#addresses) for the address syntax.
 
 Run `tfeditor --help` or `tfeditor <command> --help` for all options.

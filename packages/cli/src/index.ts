@@ -1,20 +1,21 @@
-#!/usr/bin/env bun
+#!/usr/bin/env node
+import { text } from "node:stream/consumers";
 import { Command, Option } from "commander";
-import pkg from "../package.json" with { type: "json" };
+import { version } from "../package.json" with { type: "json" };
 import { append } from "./commands/append";
 import { remove } from "./commands/delete";
 import { update } from "./commands/update";
 
 const program = new Command("tfeditor")
   .description("A terraform source code editor")
-  .version(pkg.version)
+  .version(version)
   .addOption(
     new Option("-s, --source <terraform>", "Source terraform code to edit, as a string").default("", "stdin"),
   )
   // set source from options or stdin or ""
   .hook("preAction", async (thisCommand) => {
     if (thisCommand.getOptionValueSource("source") !== "default" || process.stdin.isTTY) return;
-    thisCommand.setOptionValue("source", await Bun.stdin.text());
+    thisCommand.setOptionValue("source", await text(process.stdin));
   })
   // print help when subcommand doesnt include any args/options
   .hook("preSubcommand", (thisCommand, subCommand) => {
