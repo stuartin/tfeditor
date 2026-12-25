@@ -14,5 +14,5 @@ export const remove = new Command("delete")
   .addOption(addressOption)
   .action(async (_options: unknown, command: Command) => {
     const { source, address } = command.optsWithGlobals<GlobalOptions & AddressOptions>();
-    await Bun.write(Bun.stdout, new TFEditor(source).delete(address).source);
+    process.stdout.write(new TFEditor(source).delete(address).source);
   });

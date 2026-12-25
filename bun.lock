@@ -14,7 +14,7 @@
       "name": "@tfeditor/cli",
       "version": "0.1.2",
       "bin": {
-        "tfeditor": "./src/index.ts",
+        "tfeditor": "./dist/index.js",
       },
       "dependencies": {
         "@tfeditor/core": "workspace:*",

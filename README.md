@@ -7,9 +7,8 @@
 <p align="center">A terraform source code editor</p>
 
 <p align="center">
-
-[![npm](https://img.shields.io/npm/v/@tfeditor/core?label=%40tfeditor%2Fcore)](https://www.npmjs.com/package/@tfeditor/core) [![npm downloads](https://img.shields.io/npm/dm/@tfeditor/core)](https://www.npmjs.com/package/@tfeditor/core)
-
+  <a href="https://www.npmjs.com/package/@tfeditor/core"><img alt="npm" src="https://img.shields.io/npm/v/@tfeditor/core?label=%40tfeditor%2Fcore"></a>
+  <a href="https://www.npmjs.com/package/@tfeditor/cli"><img alt="npm" src="https://img.shields.io/npm/v/@tfeditor/cli?label=%40tfeditor%2Fcli"></a>
 </p>
 
 Bun monorepo, managed with [Turborepo](https://turborepo.com).
