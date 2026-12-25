@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { tfeditor } from "../testing";
 
 // Editing behaviour is covered by @tfeditor/core's tests; these check the CLI wiring.
 
@@ -7,14 +8,6 @@ const tf = `locals {
 }
 `;
 const updated = tf.replace('"us-east-1"', '"eu-west-1"');
-
-function tfeditor(args: string[], stdin?: string) {
-  const result = Bun.spawnSync(["bun", "src/index.ts", ...args], {
-    cwd: `${import.meta.dir}/../..`,
-    stdin: stdin === undefined ? "ignore" : Buffer.from(stdin),
-  });
-  return { exitCode: result.exitCode, stdout: result.stdout.toString(), stderr: result.stderr.toString() };
-}
 
 describe("tfeditor update", () => {
   test("with no arguments, prints its help", () => {

@@ -1,6 +1,8 @@
 #!/usr/bin/env bun
 import { Command, Option } from "commander";
 import pkg from "../package.json" with { type: "json" };
+import { append } from "./commands/append";
+import { remove } from "./commands/delete";
 import { update } from "./commands/update";
 
 const program = new Command("tfeditor")
@@ -18,7 +20,9 @@ const program = new Command("tfeditor")
   .hook("preSubcommand", (thisCommand, subCommand) => {
     if (thisCommand.args.length === 1) subCommand.help({ error: true });
   })
-  .addCommand(update);
+  .addCommand(update)
+  .addCommand(append)
+  .addCommand(remove);
 
 
 // ensure global options are shown on all commands
