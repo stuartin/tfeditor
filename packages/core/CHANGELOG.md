@@ -1,5 +1,11 @@
 # @tfeditor/core
 
+## 0.2.0
+
+### Minor Changes
+
+- f6a5796: feat: publish tfeditor/cli to npm
+
 ## 0.1.2
 
 ### Patch Changes

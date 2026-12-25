@@ -1,5 +1,17 @@
 # @tfeditor/cli
 
+## 0.2.0
+
+### Minor Changes
+
+- f6a5796: feat: publish tfeditor/cli to npm
+- c945c5f: implement the cli package
+
+### Patch Changes
+
+- Updated dependencies [f6a5796]
+  - @tfeditor/core@0.2.0
+
 ## 0.1.2
 
 ### Patch Changes
