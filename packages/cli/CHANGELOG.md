@@ -1,5 +1,13 @@
 # @tfeditor/cli
 
+## 0.2.1
+
+### Patch Changes
+
+- e42124b: docs: align cli docs with readme
+- Updated dependencies [e42124b]
+  - @tfeditor/core@0.2.1
+
 ## 0.2.0
 
 ### Minor Changes

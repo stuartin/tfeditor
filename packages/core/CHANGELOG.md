@@ -1,5 +1,11 @@
 # @tfeditor/core
 
+## 0.2.1
+
+### Patch Changes
+
+- e42124b: docs: align cli docs with readme
+
 ## 0.2.0
 
 ### Minor Changes
