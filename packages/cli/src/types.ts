@@ -2,7 +2,7 @@ import type { addressOption, contentOption } from "./options";
 
 /** Options set on the program, available to every command via `optsWithGlobals<GlobalOptions>()`. */
 export interface GlobalOptions {
-  /** The Terraform input: `--source`, else piped stdin, else `""`. */
+  /** The terraform input: `--source`, else piped stdin, else `""`. */
   source: string;
 }
 

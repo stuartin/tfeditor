@@ -111,7 +111,7 @@ describe("TFEditor", () => {
       );
     });
 
-    describe("top-level blocks use Terraform's own references", () => {
+    describe("top-level blocks use terraform's own references", () => {
       const blocks = `data "aws_ami" "ubuntu" {
   most_recent = true
 }

@@ -7,7 +7,7 @@ describe("tfeditor", () => {
     const { exitCode, stderr } = tfeditor([]);
     expect(exitCode).toBe(1); // Commander's default for a bare program
     expect(stderr).toContain("Usage: tfeditor [options] [command]");
-    expect(stderr).toContain("--source <terraform>");
+    expect(stderr).toContain("--source <source>");
     expect(stderr).toContain("update [options]");
   });
 

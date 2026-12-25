@@ -3,11 +3,11 @@ import { Option } from "commander";
 /** `-a, --address`: where to edit. Required; values land in {@link AddressOptions}. */
 export const addressOption = new Option(
   "-a, --address <address>",
-  "the terraform address/id to target for the operation, e.g. local.region or aws_instance.web.ami",
+  "the terraform address to edit, e.g. local.region",
 ).makeOptionMandatory();
 
-/** `-c, --content`: the Terraform to insert. Required; values land in {@link ContentOptions}. */
+/** `-c, --content`: the terraform to insert. Required; values land in {@link ContentOptions}. */
 export const contentOption = new Option(
   "-c, --content <content>",
-  "the content to insert, as-is (must quote string or include indention yourself)",
+  "the terraform to insert, exactly as written",
 ).makeOptionMandatory();

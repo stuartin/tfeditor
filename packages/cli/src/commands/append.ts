@@ -1,5 +1,6 @@
 import { TFEditor } from "@tfeditor/core";
 import { Command } from "commander";
+import { helpText, notes } from "../help";
 import { addressOption, contentOption } from "../options";
 import type { AddressOptions, ContentOptions, GlobalOptions } from "../types";
 
@@ -10,9 +11,21 @@ import type { AddressOptions, ContentOptions, GlobalOptions } from "../types";
  * cat main.tf | tfeditor append --address "local" --content 'env = "prod"'
  */
 export const append = new Command("append")
-  .description('Append content to the list, object, block or file at an address and print the result.')
+  .description("Append to the list, object or block at an address")
   .addOption(addressOption)
   .addOption(contentOption)
+  .addHelpText(
+    "after",
+    helpText(
+      [
+        `cat main.tf | tfeditor append --address local.zones --content '"c"'`,
+        `cat main.tf | tfeditor append --address "" --content 'output "region" {}'`,
+      ],
+      'The separator (comma or newline) is added for you. Use --address "" to append\nto the end of the file.',
+      notes.content,
+      notes.address,
+    ),
+  )
   .action(async (_options: unknown, command: Command) => {
     const { source, address, content } = command.optsWithGlobals<GlobalOptions & AddressOptions & ContentOptions>();
     process.stdout.write(new TFEditor(source).append(address, content).source);

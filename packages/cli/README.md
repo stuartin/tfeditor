@@ -8,10 +8,10 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@tfeditor/cli"><img alt="npm" src="https://img.shields.io/npm/v/@tfeditor/cli?label=%40tfeditor%2Fcli"></a>
-  <a href="https://github.com/stuartin/tfeditor/releases"><img alt="release" src="https://img.shields.io/github/v/release/stuartin/tfeditor?filter=%40tfeditor%2Fcli%40*&amp;label=binaries"></a>
+  <a href="https://github.com/stuartin/tfeditor/releases"><img alt="binaries" src="https://img.shields.io/github/v/release/stuartin/tfeditor?filter=%40tfeditor%2Fcli%40*&amp;label=binaries"></a>
 </p>
 
-The `tfeditor` command line for [`@tfeditor/core`](https://github.com/stuartin/tfeditor/tree/main/packages/core): edit Terraform by address, keeping its formatting and comments.
+The `tfeditor` command line for [`@tfeditor/core`](https://github.com/stuartin/tfeditor/tree/main/packages/core): edit terraform by address, keeping its formatting and comments.
 
 ## Install
 
@@ -44,7 +44,7 @@ To run without Node or Bun, download the binary for your platform from the [late
 
 ## Usage
 
-Each command prints the edited Terraform to stdout. It reads the Terraform to edit in one of two ways:
+Each command prints the edited terraform to stdout. It reads the terraform to edit in one of two ways:
 
 ```bash
 # piped to stdin (preferred)
@@ -56,19 +56,80 @@ tfeditor update --source "$(cat main.tf)" --address local.region --content '"eu-
 
 On Windows, `npx` cuts a multi-line `--source` value off at its first line; pipe the file instead.
 
-### Commands
+An address that isn't found leaves the terraform unchanged, and the command still exits 0.
 
-```bash
-# update: replace a value
-cat main.tf | tfeditor update --address local.region --content '"eu-west-1"'
+## Commands
 
-# append: add to a list, object, block, or the end of the file (--address "")
-cat main.tf | tfeditor append --address local --content '  env = "prod"'
+| Command  | Description                                                                              |
+| -------- | ---------------------------------------------------------------------------------------- |
+| `update` | Replaces the value at an address; for a block, the text between its braces               |
+| `append` | Adds to the end of the list, object or block at an address, or the file (`--address ""`) |
+| `delete` | Removes the attribute, element or block at an address                                    |
 
-# delete: remove an attribute, element or block
-cat main.tf | tfeditor delete --address aws_instance.web
+Content goes in as written: strings need their own quotes (`'"value"'`), and indentation is up to you. Addresses follow terraform's references; see [`@tfeditor/core`](https://github.com/stuartin/tfeditor/tree/main/packages/core#addresses) for the syntax.
+
+The examples below edit this `main.tf`:
+
+```hcl
+locals {
+  region = "us-east-1"
+  zones  = ["a", "b"]
+}
 ```
 
-Content goes in as written: strings need their own quotes (`'"value"'`), and indentation is up to you. See [`@tfeditor/core`](https://github.com/stuartin/tfeditor/tree/main/packages/core#addresses) for the address syntax.
+### Update
 
-Run `tfeditor --help` or `tfeditor <command> --help` for all options.
+```bash
+cat main.tf | tfeditor update --address local.region --content '"eu-west-1"'
+```
+
+```diff
+ locals {
+-  region = "us-east-1"
++  region = "eu-west-1"
+   zones  = ["a", "b"]
+ }
+```
+
+### Append
+
+The separator (comma or newline) is added for you.
+
+```bash
+cat main.tf | tfeditor append --address local.zones --content '"c"'
+```
+
+```diff
+ locals {
+   region = "us-east-1"
+-  zones  = ["a", "b"]
++  zones  = ["a", "b", "c"]
+ }
+```
+
+### Delete
+
+Surrounding whitespace is kept.
+
+```bash
+cat main.tf | tfeditor delete --address 'local.zones[1]'
+```
+
+```diff
+ locals {
+   region = "us-east-1"
+-  zones  = ["a", "b"]
++  zones  = ["a", ]
+ }
+```
+
+Run `tfeditor --help` or `tfeditor <command> --help` for all options and more examples.
+
+## Development
+
+```bash
+bun install
+bun test
+bun run build:npm          # dist/index.js, the npm package
+bun run build linux-x64    # one standalone binary; no target builds them all
+```
