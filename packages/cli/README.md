@@ -125,6 +125,100 @@ cat main.tf | tfeditor delete --address 'local.zones[1]'
 
 Run `tfeditor --help` or `tfeditor <command> --help` for all options and more examples.
 
+## Chaining
+
+You can also chain/pipe many operations in a row
+
+The example below edit this `main.tf`:
+
+```hcl
+locals {
+  apps = [
+    {
+      name = "app_one"
+      tags = {
+        env  = "development"
+        cost = "app_one"
+      }
+      compute = "app_service"
+      db      = "postgres"
+    },
+  ]
+}
+
+module "applications" {
+  source   = "./modules/applications"
+  for_each = { for app in local.apps : app.name => app }
+
+  name    = each.value.name
+  tags    = each.value.tags
+  compute = each.value.compute
+  db      = each.value.db
+}
+```
+
+And an `_app_template.tf` of below (note correct indentions):
+
+```hcl
+
+    {
+      name = "app_name"
+      tags = {
+        env  = "development"
+        cost = "app_name"
+      }
+      compute = "app_service"
+      db      = "postgres"
+    }
+```
+
+Add a new _app_ to the list of apps
+
+```bash
+cat main.tf |
+  tfeditor append --address 'local.apps' --content-file _app_template.tf |
+  tfeditor update --address 'local.apps[-1].name' --content '"app_two"' |
+  tfeditor update --address 'local.apps[-1].tags.cost' --content '"app_two"' |
+  tfeditor append --address 'local.apps[-1].tags' --content '\n        flag = "canary"' |
+  tfeditor update --address 'local.apps[-1].compute' --content '"kubernetes"'
+```
+
+```diff
+locals {
+  apps = [
+    {
+      name = "app_one"
+      tags = {
+        env  = "development"
+        cost = "app_one"
+      }
+      compute = "app_service"
+      db      = "postgres"
+    },
++   {
++     name = "app_two"
++     tags = {
++       env  = "development"
++       cost = "app_two"
++       flag = "canary"
++     }
++     compute = "kubernetes"
++     db      = "postgres"
++   }
+  ]
+}
+
+module "applications" {
+  source   = "./modules/applications"
+  for_each = { for app in local.apps : app.name => app }
+
+  name    = each.value.name
+  tags    = each.value.tags
+  compute = each.value.compute
+  db      = each.value.db
+}
+```
+
 ## Development
 
 ```bash
