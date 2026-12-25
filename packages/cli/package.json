@@ -2,6 +2,20 @@
   "name": "@tfeditor/cli",
   "version": "0.3.0",
   "description": "A terraform source code editor for the command line",
+  "license": "MIT",
+  "keywords": [
+    "terraform",
+    "hcl",
+    "opentofu",
+    "cli",
+    "editor",
+    "command-line",
+    "codemod",
+    "refactor",
+    "automation",
+    "infrastructure-as-code",
+    "iac"
+  ],
   "type": "module",
   "repository": {
     "type": "git",
