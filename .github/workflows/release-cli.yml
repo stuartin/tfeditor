@@ -48,8 +48,8 @@ jobs:
 
   build:
     needs: check
-    # Each target builds on a matching runner: native deps (@opentui/core,
-    # tree-sitter) are only installed for the host platform.
+    # Each target builds on a matching runner: native deps (tree-sitter) are
+    # only installed for the host platform.
     strategy:
       matrix:
         include:

@@ -7,19 +7,16 @@
     "tfeditor": "./src/index.ts"
   },
   "scripts": {
-    "dev": "bunli dev",
+    "dev": "bun run src/index.ts",
     "build": "bun run ./scripts/build.ts",
     "test": "bun test",
     "typecheck": "bun check"
   },
   "dependencies": {
-    "@bunli/core": "^0.9.1",
     "@tfeditor/core": "workspace:*",
-    "zod": "^4.6.7"
+    "commander": "^15.1.0"
   },
   "devDependencies": {
-    "@opentui/core": "^0.9.19",
-    "@types/bun": "^1.5.0",
-    "bunli": "^0.9.1"
+    "@types/bun": "^1.5.0"
   }
 }

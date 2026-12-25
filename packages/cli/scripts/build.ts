@@ -1,9 +1,9 @@
 const platforms = ["linux-x64", "linux-arm64", "darwin-arm64", "windows-x64"] as const;
 type Platform = (typeof platforms)[number];
 
-// `bun run build <target>` builds one target. Native deps (@opentui/core,
-// tree-sitter) are only installed for the host, so CI builds each target on a
-// matching runner. With no argument, every target is built.
+// `bun run build <target>` builds one target. Native deps (tree-sitter) are
+// only installed for the host, so CI builds each target on a matching runner.
+// With no argument, every target is built.
 const requested = process.argv.slice(2);
 const unknown = requested.filter((t) => !platforms.includes(t as Platform));
 if (unknown.length) {
