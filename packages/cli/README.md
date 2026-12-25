@@ -7,9 +7,8 @@
 <p align="center">A terraform source code editor</p>
 
 <p align="center">
-
-[![npm](https://img.shields.io/npm/v/@tfeditor/cli?label=%40tfeditor%2Fcli)](https://www.npmjs.com/package/@tfeditor/cli) [![release](https://img.shields.io/github/v/release/stuartin/tfeditor?filter=%40tfeditor%2Fcli%40*&label=binaries)](https://github.com/stuartin/tfeditor/releases)
-
+  <a href="https://www.npmjs.com/package/@tfeditor/cli"><img alt="npm" src="https://img.shields.io/npm/v/@tfeditor/cli?label=%40tfeditor%2Fcli"></a>
+  <a href="https://github.com/stuartin/tfeditor/releases"><img alt="release" src="https://img.shields.io/github/v/release/stuartin/tfeditor?filter=%40tfeditor%2Fcli%40*&amp;label=binaries"></a>
 </p>
 
 The `tfeditor` command line for [`@tfeditor/core`](https://github.com/stuartin/tfeditor/tree/main/packages/core): edit Terraform by address, keeping its formatting and comments.
