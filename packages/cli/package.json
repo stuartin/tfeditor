@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "bun run src/index.ts",
     "build": "bun run ./scripts/build.ts",
+    "icon": "bun run ./scripts/icon.ts",
     "test": "bun test",
     "typecheck": "bun check"
   },

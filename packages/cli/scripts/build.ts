@@ -1,3 +1,5 @@
+import pkg from "../package.json" with { type: "json" };
+
 const platforms = ["linux-x64", "linux-arm64", "darwin-arm64", "windows-x64"] as const;
 type Platform = (typeof platforms)[number];
 
@@ -12,13 +14,24 @@ if (unknown.length) {
 }
 const targets = requested.length ? (requested as Platform[]) : platforms;
 
+// Only Windows executables can carry an icon and file details. macOS and
+// Linux CLI binaries have nowhere to store one. Regenerate the .ico with
+// `bun run icon` after changing .static/icon.svg.
+const windows = {
+    icon: `${import.meta.dir}/../assets/tfeditor.ico`,
+    title: "tfeditor",
+    description: "Edit Terraform files by address",
+    version: pkg.version,
+};
+
 await Promise.all(targets.map((target) =>
     Bun.build({
         entrypoints: ["./src/index.ts"],
         compile: {
             target: `bun-${target}`,
             outfile: `dist/tfeditor-${target}`,
-            trim: true
+            trim: true,
+            ...(target.startsWith("windows") && { windows }),
         }
     })
 ));
