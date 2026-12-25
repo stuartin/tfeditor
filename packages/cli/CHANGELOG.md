@@ -1,5 +1,16 @@
 # @tfeditor/cli
 
+## 0.3.0
+
+### Minor Changes
+
+- d62abb9: add new --content-file option to cli, ensure cli prints to stdout
+
+### Patch Changes
+
+- Updated dependencies [b622064]
+  - @tfeditor/core@0.3.0
+
 ## 0.2.1
 
 ### Patch Changes

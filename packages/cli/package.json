@@ -1,6 +1,6 @@
 {
   "name": "@tfeditor/cli",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "A terraform source code editor for the command line",
   "type": "module",
   "repository": {

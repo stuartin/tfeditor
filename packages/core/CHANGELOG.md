@@ -1,5 +1,11 @@
 # @tfeditor/core
 
+## 0.3.0
+
+### Minor Changes
+
+- b622064: support negative indexes in addresses: `local.list[-1]` selects the last element, and `block[-1]` the last of repeated blocks
+
 ## 0.2.1
 
 ### Patch Changes
