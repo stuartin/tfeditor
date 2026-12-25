@@ -1,5 +1,11 @@
 # @tfeditor/core
 
+## 0.3.1
+
+### Patch Changes
+
+- 872835a: add MIT license to all packages
+
 ## 0.3.0
 
 ### Minor Changes
