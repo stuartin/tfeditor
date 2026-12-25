@@ -1,6 +1,18 @@
-# @tfeditor/core
+<p align="center">
+  <img src="https://raw.githubusercontent.com/stuartin/tfeditor/main/.static/icon.svg" alt="tfeditor" width="96" height="96">
+</p>
 
-Edit Terraform files by address, keeping their formatting and comments.
+<h1 align="center">@tfeditor/core</h1>
+
+<p align="center">A terraform source code editor</p>
+
+<p align="center">
+
+[![npm](https://img.shields.io/npm/v/@tfeditor/core?label=%40tfeditor%2Fcore)](https://www.npmjs.com/package/@tfeditor/core) [![npm downloads](https://img.shields.io/npm/dm/@tfeditor/core)](https://www.npmjs.com/package/@tfeditor/core)
+
+</p>
+
+Edits Terraform files by address, keeping their formatting and comments.
 
 ## Install
 

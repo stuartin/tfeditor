@@ -1,12 +1,32 @@
 #!/usr/bin/env bun
-import { createCLI } from "@bunli/core";
-import { config } from "../bunli.config";
-import hello from "./commands/hello";
+import { Command, Option } from "commander";
+import pkg from "../package.json" with { type: "json" };
+import { append } from "./commands/append";
+import { remove } from "./commands/delete";
+import { update } from "./commands/update";
 
-// Pass the config explicitly so the CLI works from any directory,
-// not just where bunli.config.ts lives.
-const cli = await createCLI(config);
+const program = new Command("tfeditor")
+  .description("A terraform source code editor")
+  .version(pkg.version)
+  .addOption(
+    new Option("-s, --source <terraform>", "Source terraform code to edit, as a string").default("", "stdin"),
+  )
+  // set source from options or stdin or ""
+  .hook("preAction", async (thisCommand) => {
+    if (thisCommand.getOptionValueSource("source") !== "default" || process.stdin.isTTY) return;
+    thisCommand.setOptionValue("source", await Bun.stdin.text());
+  })
+  // print help when subcommand doesnt include any args/options
+  .hook("preSubcommand", (thisCommand, subCommand) => {
+    if (thisCommand.args.length === 1) subCommand.help({ error: true });
+  })
+  .addCommand(update)
+  .addCommand(append)
+  .addCommand(remove);
 
-cli.command(hello);
 
-await cli.run();
+// ensure global options are shown on all commands
+for (const command of program.commands) command.configureHelp({ showGlobalOptions: true });
+
+// run the program
+await program.parseAsync();
