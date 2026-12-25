@@ -36,12 +36,12 @@ type SegmentMatch = {
 type BlockRule = {
   /** Replaces the block type in its keys; `[]` drops it. */
   alias: string[];
-  /** Blocks of this type are searched together, as Terraform merges them. */
+  /** Blocks of this type are searched together, as terraform merges them. */
   merged: boolean;
 };
 
 /**
- * Top-level block types addressed differently from their type, mirroring Terraform's references.
+ * Top-level block types addressed differently from their type, mirroring terraform's references.
  * Unlisted types keep their type: `module "x"` is `module.x`, `data "a" "b"` is `data.a.b`.
  * A `Map`, not an object: block types come from the source, and `constructor {}` mustn't match `Object.prototype`.
  */
@@ -55,7 +55,7 @@ const BLOCK_RULES = new Map<string, BlockRule>([
 const KEY_SEPARATOR = "\0";
 
 /**
- * A Terraform file's syntax tree: resolves addresses to targets, and finds where content can be appended.
+ * A terraform file's syntax tree: resolves addresses to targets, and finds where content can be appended.
  * Never edits source; `TFEditor` does, then calls `reparse()`.
  */
 export class TFDocument {

@@ -2,6 +2,7 @@
   "name": "@tfeditor/core",
   "version": "0.2.0",
   "module": "src/index.ts",
+  "description": "A terraform source code editor: update, append and delete by address",
   "type": "module",
   "repository": {
     "type": "git",

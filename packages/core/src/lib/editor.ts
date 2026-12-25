@@ -2,7 +2,7 @@ import type { Point, Range } from "tree-sitter";
 import { TFDocument } from "./document";
 
 /**
- * Edits a Terraform file by address, keeping its formatting.
+ * Edits a terraform file by address, keeping its formatting.
  * Edit methods return `this`, and are a no-op if the address isn't found.
  * Content is inserted as-is: strings need their own quotes (`'"value"'`), and indentation is up to the caller.
  */

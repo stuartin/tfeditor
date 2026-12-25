@@ -8,24 +8,24 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@tfeditor/core"><img alt="npm" src="https://img.shields.io/npm/v/@tfeditor/core?label=%40tfeditor%2Fcore"></a>
-  <a href="https://www.npmjs.com/package/@tfeditor/core"><img alt="npm downloads" src="https://img.shields.io/npm/dm/@tfeditor/core"></a>
 </p>
 
-Edits Terraform files by address, keeping their formatting and comments.
+Edits terraform files by address, keeping their formatting and comments.
 
 ## Install
 
 ```bash
+npm install @tfeditor/core
 bun add @tfeditor/core
 ```
 
 ## Usage
 
 ```ts
+import { readFile } from "node:fs/promises";
 import { TFEditor } from "@tfeditor/core";
 
-const file = Bun.file("main.tf");
-const original = await file.text();
+const original = await readFile("main.tf", "utf8");
 
 const updated = new TFEditor(original).update(
   "local.region",
@@ -35,17 +35,17 @@ const updated = new TFEditor(original).update(
 
 `TFEditor` has three methods, each taking an address. They chain, and do nothing if the address isn't found.
 
-| Method                     | Does                                                            |
+| Method                     | Description                                                     |
 | -------------------------- | --------------------------------------------------------------- |
 | `update(address, content)` | Replaces the value; for a block, the text between its braces    |
-| `append(address, content)` | Adds to the end of a list, object, block, or the file (`""`)    |
+| `append(address, content)` | Adds to the end of a list, object or block, or the file (`""`)  |
 | `delete(address)`          | Removes the attribute, element or block, and its trailing comma |
 
 Content goes in as written: strings need their own quotes (`'"value"'`), and indentation is up to you.
 
 ### Addresses
 
-Addresses follow Terraform's references:
+Addresses follow terraform's references:
 
 | Address                                | Selects                                         |
 | -------------------------------------- | ----------------------------------------------- |
@@ -58,7 +58,7 @@ Addresses follow Terraform's references:
 | `aws_instance.web.ebs_block_device[1]` | the second of several blocks with the same type |
 | `""`                                   | the whole file                                  |
 
-Addresses select source, not resource instances, so they differ from Terraform here:
+Addresses select source, not resource instances, so they differ from terraform here:
 
 | Address                                               | Selects                                                      |
 | ----------------------------------------------------- | ------------------------------------------------------------ |
@@ -90,29 +90,7 @@ new TFEditor(source)
  }
 ```
 
-### Append
-
-The separator (comma or newline) is added for you.
-
-```ts
-new TFEditor(source)
-  .append("local.zones", '"c"')
-  .append("local.tags", 'owner = "me"')
-  .append("local", "  debug  = false");
-```
-
-```diff
- locals {
-   region = "us-east-1"
--  tags   = { team = "infra" }
--  zones  = ["a", "b"]
-+  tags   = { team = "infra", owner = "me" }
-+  zones  = ["a", "b", "c"]
-+  debug  = false
- }
-```
-
-### Blocks
+### Nested blocks
 
 ```ts
 new TFEditor(source)
@@ -133,6 +111,28 @@ new TFEditor(source)
 -    volume_size = 20
 +    volume_size = 50
    }
+ }
+```
+
+### Append
+
+The separator (comma or newline) is added for you.
+
+```ts
+new TFEditor(source)
+  .append("local.zones", '"c"')
+  .append("local.tags", 'owner = "me"')
+  .append("local", "  debug  = false");
+```
+
+```diff
+ locals {
+   region = "us-east-1"
+-  tags   = { team = "infra" }
+-  zones  = ["a", "b"]
++  tags   = { team = "infra", owner = "me" }
++  zones  = ["a", "b", "c"]
++  debug  = false
  }
 ```
 
