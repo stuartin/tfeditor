@@ -1,6 +1,7 @@
 import { TFEditor } from "@tfeditor/core";
 import { Command } from "commander";
 import { helpText, notes } from "../help";
+import { stdout } from "../stdout";
 import { addressOption, contentOption } from "../options";
 import type { AddressOptions, ContentOptions, GlobalOptions } from "../types";
 
@@ -28,5 +29,6 @@ export const append = new Command("append")
   )
   .action(async (_options: unknown, command: Command) => {
     const { source, address, content } = command.optsWithGlobals<GlobalOptions & AddressOptions & ContentOptions>();
-    process.stdout.write(new TFEditor(source).append(address, content).source);
+    console.log({ content })
+    stdout(new TFEditor(source).append(address, content).source);
   });

@@ -1,6 +1,7 @@
 import { TFEditor } from "@tfeditor/core";
 import { Command } from "commander";
 import { helpText, notes } from "../help";
+import { stdout } from "../stdout";
 import { addressOption } from "../options";
 import type { AddressOptions, GlobalOptions } from "../types";
 
@@ -23,5 +24,5 @@ export const remove = new Command("delete")
   )
   .action(async (_options: unknown, command: Command) => {
     const { source, address } = command.optsWithGlobals<GlobalOptions & AddressOptions>();
-    process.stdout.write(new TFEditor(source).delete(address).source);
+    stdout(new TFEditor(source).delete(address).source);
   });
