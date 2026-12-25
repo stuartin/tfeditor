@@ -237,6 +237,34 @@ resource "aws_instance" "web" {
         const editor = new TFEditor(source).update("local.nested[1]", "9");
         expect(editor.source).toBe(withLine(`[[1, 2], 3]`, `[[1, 2], 9]`));
       });
+
+      test("a negative index counts from the end", () => {
+        expect(new TFEditor(source).update("local.list[-1]", "9").source).toBe(
+          withLine(`[1, 2, 3]`, `[1, 2, 9]`),
+        );
+        expect(new TFEditor(source).update("local.list[-3]", "9").source).toBe(
+          withLine(`[1, 2, 3]`, `[9, 2, 3]`),
+        );
+        expect(
+          new TFEditor(source).update("local.nested[0][-1]", "9").source,
+        ).toBe(withLine(`[[1, 2], 3]`, `[[1, 9], 3]`));
+      });
+
+      test("a negative index past the start matches nothing", () => {
+        expect(new TFEditor(source).update("local.list[-4]", "9").source).toBe(
+          source,
+        );
+        expect(new TFEditor(source).update("local.empty[-1]", "9").source).toBe(
+          source,
+        );
+      });
+
+      test("reads a property of the last element", () => {
+        const objects = `locals {\n  list = [{ name = "a" }, { name = "b" }]\n}\n`;
+        expect(
+          new TFEditor(objects).update("local.list[-1].name", `"x"`).source,
+        ).toBe(objects.replace(`"b"`, `"x"`));
+      });
     });
 
     describe("objects", () => {
@@ -355,6 +383,24 @@ resource "aws_instance" "web" {
         `"2"`,
       );
       expect(editor.source).toBe(inResources(`name = "two"`, `name = "2"`));
+    });
+
+    test("a negative index counts repeated blocks from the end", () => {
+      expect(
+        new TFEditor(resources).update(
+          "block_resource.example.block[-1].name",
+          `"2"`,
+        ).source,
+      ).toBe(inResources(`name = "two"`, `name = "2"`));
+      expect(
+        new TFEditor(multipleLocals).update("local[-1].b", "9").source,
+      ).toBe(multipleLocals.replace("b = 2", "b = 9"));
+      expect(
+        new TFEditor(resources).update(
+          "block_resource.example.block[-3].name",
+          `"x"`,
+        ).source,
+      ).toBe(resources);
     });
 
     test("treats a block without an index as the first one", () => {
@@ -491,6 +537,11 @@ resource "aws_instance" "web" {
 
       test("keeps the preceding comma when removing the last element", () => {
         const editor = new TFEditor(source).delete("local.list[2]");
+        expect(editor.source).toBe(withLine(`[1, 2, 3]`, `[1, 2, ]`));
+      });
+
+      test("removes the last element by negative index", () => {
+        const editor = new TFEditor(source).delete("local.list[-1]");
         expect(editor.source).toBe(withLine(`[1, 2, 3]`, `[1, 2, ]`));
       });
 
