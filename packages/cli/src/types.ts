@@ -1,4 +1,4 @@
-import type { addressOption, contentOption } from "./options";
+import type { addressOption, contentFileOption, contentOption } from "./options";
 
 /** Options set on the program, available to every command via `optsWithGlobals<GlobalOptions>()`. */
 export interface GlobalOptions {
@@ -12,7 +12,7 @@ export interface AddressOptions {
   address: string;
 }
 
-/** Value of {@link contentOption} (`-c, --content`). */
+/** Value of {@link contentOption} (`-c, --content`), or the text of {@link contentFileOption} (`-f, --content-file`). */
 export interface ContentOptions {
   /** The content to insert, as-is. */
   content: string;

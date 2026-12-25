@@ -31,6 +31,6 @@ describe("tfeditor update", () => {
   test("fails when --content is missing", () => {
     const { exitCode, stderr } = tfeditor(["update", "--address", "local.region"], tf);
     expect(exitCode).toBe(1);
-    expect(stderr).toContain("required option '-c, --content <content>' not specified");
+    expect(stderr).toContain("required option '-c, --content <content>' or '-f, --content-file <path>' not specified");
   });
 });

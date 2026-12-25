@@ -2,7 +2,7 @@ import { TFEditor } from "@tfeditor/core";
 import { Command } from "commander";
 import { helpText, notes } from "../help";
 import { stdout } from "../stdout";
-import { addressOption, contentOption } from "../options";
+import { addressOption, contentFileOption, contentOption, requireContent } from "../options";
 import type { AddressOptions, ContentOptions, GlobalOptions } from "../types";
 
 /**
@@ -15,6 +15,8 @@ export const update = new Command("update")
   .description("Replace the value at an address")
   .addOption(addressOption)
   .addOption(contentOption)
+  .addOption(contentFileOption)
+  .hook("preAction", requireContent)
   .addHelpText(
     "after",
     helpText(
